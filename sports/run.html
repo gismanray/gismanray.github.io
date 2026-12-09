@@ -1,0 +1,140 @@
+<html>
+<head>
+<title>Run</title>
+<style type="text/css">
+#box { position:absolute; left:40px; top:65px; width:500px; height:285px; border:1px #666 solid; overflow:hidden; }
+#lbls { position:absolute; top:65px; left:0px; width:40px; height:285px; }
+.cht { position:absolute; top:0px; height:285px; background-color:#eeeeff; }
+.hbr { position:absolute; bottom:34px; left:0px; width:100%; border-bottom:1px #666 solid; }
+.bar { position:absolute; bottom:35px; width:20px; background-color:#dd0000; box-shadow:1px 1px 2px #888;}
+.tic { position:absolute; left:0px; width:5px; height:1px; border-bottom:1px #666 solid; }
+.lbl { position:absolute; right:5px; font-family:arial; font-size:9pt; }
+.yr  { position:absolute; bottom:2px; font-family:arial; font-size:9pt; }
+.mo  { position:absolute; bottom:18px; font-family:arial; font-size:8pt; color:#666; }
+</style>
+<script>
+const data = [
+	{"year":"2014", "kms":[72.00, 84.60, 98.10, 97.00, 110.90, 24.00, 95.42, 88.80, 107.40, 111.25, 137.58, 173.88]},
+	{"year":"2015", "kms":[175.25, 170.03, 182.56, 170.30, 199.91, 10.00, 102.20, 121.28, 176.40, 146.56, 151.86, 80.42]},
+	{"year":"2016", "kms":[164.62, 173.05, 184.86, 164.79, 99.65, 15.51, 98.07, 54.56, 127.10, 63.92, 182.04, 193.78]},
+	{"year":"2017", "kms":[176.41, 178.20, 170.04, 153.90, 144.15, 64.09, 125.52, 173.95, 176.23, 166.78, 79.46, 192.44]},
+	{"year":"2018", "kms":[113.70, 131.44, 160.09, 150.13, 196.25, 55.20, 93.30, 70.30, 150.44, 118.53, 195.41, 179.42]},
+	{"year":"2019", "kms":[59.96, 32.84, 8.21, 41.05, 41.52, 93.47, 123.15, 43.33, 43.30, 25.99, 43.78, 64.79]},
+	{"year":"2020", "kms":[28.86, 43.32, 83.39, 94.45, 37.20, 65.90, 37.98, 35.98, 47.41, 56.85, 47.24, 59.26]},
+	{"year":"2021", "kms":[26.11, 16.28, 9.35, 0.0, 0.0, 11.01, 5.68, 9.80, 0.0, 0.0, 0.0, 0.0]},
+	{"year":"2022", "kms":[0.0, 0.0, 0.0, 157.11, 115.75, 127.98, 56.54, 6.65, 0.0, 21.77, 10.21, 5.15]},
+	{"year":"2023", "kms":[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 17.00, 76.91, 100.76, 120.64, 131.46, 124.32]},
+	{"year":"2024", "kms":[164.73, 158.22, 180.07, 172.57, 58.73, 0.0, 110.70, 148.59, 65.46, 117.07, 142.63, 185.87]},
+	{"year":"2025", "kms":[144.79, 157.04, 95.31, 182.33, 86.07, 0.0, 55.42, 121.66, 102.05, 139.21, 185.80, 167.11]},
+	{"year":"2026", "kms":[209.26, 192.11, 217.91, 207.10, 96.73, 0, 0, 23.98, 134.70, 195.34, 204.47, 220]}
+];
+
+var cht1 = null, cht2 = null, lbls = null;
+const chtw = data.length * 360;	// chart width
+const spd = 3;					// moving speed
+var x1 = 0, x2 = chtw;			// left of chart 1 and chart 2
+var xrun = 0;
+window.onload = main;
+
+function main() {
+    document.getElementById('dist').innerText = sum().toLocaleString("en-US");
+    document.getElementById('endyr').innerText = 2013 + data.length;
+	box = document.getElementById('box');
+	lbls = document.getElementById('lbls');
+	cht1 = document.getElementById('cht');
+	cht1.style.width = chtw + "px";
+	
+	var x = 10;
+	
+	for (i = 0; i<data.length; i++) {
+		const yr = document.createElement('span');
+		yr.className = "yr";
+		yr.innerText = data[i].year; //(i + 2014);
+		yr.style.left = (x-4) + "px";
+		cht1.appendChild(yr);
+
+		for (j = 0; j<12; j++) {
+			// console.log((i+2014) + "-" + (j+1) + ": " + data[i][j]);
+			const bar = document.createElement('div');
+			bar.className = "bar";
+			bar.style.height = data[i].kms[j] + "px";
+			bar.style.left = x + "px";
+			cht1.appendChild(bar);
+			
+			const mo = document.createElement('span');
+			mo.className = "mo";
+			mo.innerText = (j + 1);
+			if (j<9) {
+				mo.style.left = (x+6) + "px";
+			} else {
+				mo.style.left = (x+4) + "px";
+			}
+			cht1.appendChild(mo);
+			x += 30;
+		}
+	}
+	cht2 = cht1.cloneNode(true);	// clone the chart
+	box.appendChild(cht2);
+	
+	for (i=0; i<10; i++) {
+		const tic = document.createElement('div');
+		tic.className = "tic";
+		tic.style.bottom = (i*25 + 35) + "px";
+		box.appendChild(tic);
+		
+		const lbl = document.createElement('span')
+		lbl.className = 'lbl';
+		lbl.style.bottom = (i*25 + 27) + "px";
+		lbl.innerText = i * 25;
+		lbls.appendChild(lbl);
+	}
+	move();
+}
+
+function move() {
+	xrun += 10;
+	if (xrun > window.innerWidth) xrun = 0;
+	document.getElementById('run').style.left = xrun + "px";
+
+	cht1.style.left = x1 + "px";
+	cht2.style.left = x2 + "px";
+	x1 -= spd;
+	x2 -= spd;
+	if (x1 <= -chtw) {
+		x1 = chtw;
+	}
+	if (x2 <= -chtw) {
+		x2 = chtw
+	}
+	setTimeout(move, 40);
+}
+
+function sum() {
+    var total = 0;
+    for (i=0; i<data.length; i++) {
+        for (j=0; j<data[i].kms.length; j++) {
+            total += data[i].kms[j];
+        }
+    }
+    return total;
+}
+</script>
+</head>
+<body>
+<img id="run" src="run.gif" style="position:absolute; left:0px;top:10px; width:50px;">
+<center>
+<div style="position:relative; top:50px; width:560px; height:365px; border:0px red solid;">
+<h2 style="position:relative; top:25px; margin-top:0px; font-family:arial; filter:drop-shadow(2px 2px 3px #888); text-align:center;">
+	 RUN RUN RUN 2014-<span id="endyr"></span>: <span id="dist"></span> KM</h2>
+<div id="box">
+	<div id="cht" class="cht" style="left:0px;">
+		<div class="hbr"></div>
+	</div>
+</div>
+<div id="lbls">
+	<span class="lbl" style="bottom:272px; right:3px;">(km)</span>
+</div>
+</div>
+</center>
+</body>
+</html>
