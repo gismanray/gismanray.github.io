@@ -11,6 +11,11 @@
 .lbl { position:absolute; right:5px; font-family:arial; font-size:9pt; }
 .yr  { position:absolute; bottom:2px; font-family:arial; font-size:9pt; }
 .mo  { position:absolute; bottom:18px; font-family:arial; font-size:8pt; color:#666; }
+#btn { position:absolute; 
+	   top:2px; right:2px; 
+	   width:18px; height:18px; 
+	   border-radius:9px; 
+	   background-image:radial-gradient(at 40% 40%, #ccffcc 1%, #88ff88 15%, green 70%); }
 </style>
 <script>
 const data = [
@@ -88,10 +93,22 @@ function main() {
 		lbl.innerText = i * 25;
 		lbls.appendChild(lbl);
 	}
+
+	btn.addEventListener("click", function() {
+		run = !run;
+		if (run) {
+			move();
+			btn.style.backgroundImage = "radial-gradient(at 40% 40%, #ccffcc 1%, #88ff88 15%, green 70%)";
+		} else {
+			btn.style.backgroundImage = "radial-gradient(at 40% 40%, #ffcccc 1%, #ff8888 15%, red 70%)";
+		}
+	});
+
 	move();
 }
 
 function move() {
+	if (!run) { return; }
 	xrun += 10;
 	if (xrun > window.innerWidth) xrun = 0;
 	document.getElementById('run').style.left = xrun + "px";
@@ -130,6 +147,7 @@ function sum() {
 	<div id="cht" class="cht" style="left:0px;">
 		<div class="hbr"></div>
 	</div>
+	<div id="btn"></div>
 </div>
 <div id="lbls">
 	<span class="lbl" style="bottom:272px; right:3px;">(km)</span>
