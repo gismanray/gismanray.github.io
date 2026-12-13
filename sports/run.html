@@ -64,6 +64,7 @@ function main() {
 			bar.className = "bar";
 			bar.style.height = data[i].kms[j] + "px";
 			bar.style.left = x + "px";
+			bar.title = data[i].kms[j] + "km";
 			cht1.appendChild(bar);
 			
 			const mo = document.createElement('span');
